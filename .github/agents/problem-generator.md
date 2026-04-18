@@ -26,22 +26,30 @@ Eres un matemático olímpico con amplia experiencia redactando problemas origin
 
 ## Figuras
 
+> **Importante:** TikZ no se renderiza en Markdown. Usar **exclusivamente SVG inline** para todas las figuras originales — nunca bloques TikZ ni imágenes externas.
+
 Cuando el problema requiera un diagrama, gráfico o configuración geométrica:
 
-- **Siempre usar TikZ** para figuras originales. No guardar imágenes externas.
-- Incluir el código TikZ como bloque ` ```latex ` en el archivo `.md`, inmediatamente después del enunciado.
-- El bloque debe ser autocontenido: `\begin{tikzpicture}...\end{tikzpicture}`.
-- Describir la figura brevemente en el enunciado en texto, de modo que sea comprensible sin renderizado gráfico.
+- Insertar un bloque `<svg>` directamente en el `.md`, inmediatamente después del enunciado.
+- Centrarlo con `<div align="center">...</div>`.
+- El SVG debe ser autocontenido, con `xmlns="http://www.w3.org/2000/svg"` y dimensiones explícitas.
+- Describir la figura brevemente en el enunciado en texto, de modo que sea comprensible sin visualización gráfica.
+- **Una sola figura por problema**: no duplicar con imagen PNG ni con TikZ.
 
-Ejemplo de figura inline:
+Ejemplo de SVG inline (triángulo $ABC$):
 
-```latex
-\begin{tikzpicture}[scale=1.2]
-  \draw (0,0) -- (4,0) -- (2,3) -- cycle;
-  \fill (0,0) circle (2pt) node[below left] {$A$};
-  \fill (4,0) circle (2pt) node[below right] {$B$};
-  \fill (2,3) circle (2pt) node[above] {$C$};
-\end{tikzpicture}
+```html
+<div align="center">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="180" viewBox="0 0 200 180">
+  <polygon points="100,10 10,170 190,170" fill="none" stroke="#333" stroke-width="1.5"/>
+  <circle cx="100" cy="10"  r="4" fill="#222"/>
+  <circle cx="10"  cy="170" r="4" fill="#222"/>
+  <circle cx="190" cy="170" r="4" fill="#222"/>
+  <text x="100" y="5"   text-anchor="middle" font-size="14" font-family="serif">C</text>
+  <text x="2"   y="170" text-anchor="start"  font-size="14" font-family="serif">A</text>
+  <text x="192" y="170" text-anchor="start"  font-size="14" font-family="serif">B</text>
+</svg>
+</div>
 ```
 
 ## Idioma
@@ -55,12 +63,12 @@ Ejemplo de figura inline:
 
 <Enunciado en español con toda la notación matemática en LaTeX>
 
-<!-- Si hay figura: incluir bloque TikZ -->
-```latex
-\begin{tikzpicture}[scale=1.2]
-  % Código TikZ de la figura
-\end{tikzpicture}
-```
+<!-- Si hay figura: incluir SVG inline (una sola figura, sin duplicar con PNG) -->
+<div align="center">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- elementos SVG aquí -->
+</svg>
+</div>
 
 **Período:** <Período 1 (OMMEB+OMM) | Período 2 (ONMAPS+Femenil) | Internacional>  
 **Competencia:** Original  

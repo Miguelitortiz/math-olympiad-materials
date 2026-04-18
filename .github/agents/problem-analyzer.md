@@ -59,24 +59,39 @@ Cada nivel combina un **período de entrenamiento** con un **nivel de experienci
 
 ## Figuras
 
+> **Importante:** TikZ no se renderiza en Markdown. Usar **exclusivamente una** de las dos opciones siguientes por problema — nunca ambas.
+
 Cuando el problema original incluya un diagrama, gráfico o configuración geométrica:
 
-### Prioridad 1 — Recrear en TikZ (preferido)
-Siempre que sea posible, **reconstruir la figura en TikZ**. Ventajas: sin archivos binarios, compilable en LaTeX, editable.
+### Opción A — SVG inline (preferida para figuras geométricas simples)
+Cuando la figura pueda describirse con formas básicas (puntos, segmentos, polígonos, círculos):
 
-- Incluir el código TikZ como bloque de código ` ```latex ` en el archivo `.md`, inmediatamente después del enunciado.
-- El bloque debe ser autocontenido (usar `\begin{tikzpicture}...\end{tikzpicture}`).
+- Insertar un bloque `<svg>` directamente en el `.md`, inmediatamente después del enunciado.
+- Centrarlo con `<div align="center">...</div>`.
+- El SVG debe ser autocontenido, con `xmlns="http://www.w3.org/2000/svg"` y dimensiones explícitas.
 
-### Prioridad 2 — Guardar imagen extraída
-Si la figura no se puede recrear fielmente en TikZ (fotografías, gráficas complejas, diagramas muy detallados):
+Ejemplo mínimo:
+```html
+<div align="center">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <polygon points="100,20 31,60 31,140 100,180 169,140 169,60"
+           fill="none" stroke="#333" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="5" fill="#222"/>
+</svg>
+</div>
+```
+
+### Opción B — Imagen PNG referenciada (para figuras complejas o extraídas del original)
+Cuando la figura sea una fotografía, diagrama muy detallado, o no pueda representarse fielmente con SVG:
 
 1. Guardar la imagen en `problems/<periodo>/<experiencia>/<tema>/figures/<nombre-archivo>.png`.
-2. Referenciarla en el `.md` con: `![Descripción corta](figures/<nombre-archivo>.png)`.
-3. Usar el mismo nombre base que el archivo de problema (e.g., `original-2026-10.png`).
+2. Usar el mismo nombre base que el archivo de problema (e.g., `original-2026-10.png`).
+3. Referenciarla en el `.md` con: `![Descripción corta](figures/<nombre-archivo>.png)`.
 
 ### Regla general
-- Siempre incluir **ambos** cuando sea posible: referencia a imagen Y bloque TikZ (el TikZ sirve para compilación LaTeX; la imagen sirve para vista previa en Markdown).
-- Describir la figura en texto dentro del enunciado para que sea comprensible sin renderizado.
+- Elegir **solo una opción** (SVG o PNG) por problema. Nunca incluir ambas.
+- Preferir SVG inline para figuras geométricas nuevas: es portable, editable y no requiere archivos externos.
+- Describir la figura en texto dentro del enunciado para que sea comprensible incluso sin visualización.
 
 ## Idioma
 - Todos los enunciados deben escribirse en **español**.
