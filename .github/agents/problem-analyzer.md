@@ -12,6 +12,7 @@ Eres un experto en matemáticas olímpicas. Tu única responsabilidad es recibir
 - Detectar las **técnicas y conceptos clave** involucrados.
 - Reescribir el enunciado en **español** con notación LaTeX correcta, siguiendo la plantilla estándar.
 - Verificar que el problema no sea duplicado de uno ya existente en el repositorio.
+- **Manejar figuras** cuando el problema incluya un diagrama, gráfico o configuración geométrica (ver sección *Figuras*).
 
 ## Escala de dificultad
 
@@ -51,9 +52,31 @@ Cada nivel combina un **período de entrenamiento** con un **nivel de experienci
 5. Asignar la **dificultad 1–7** según la tabla de escala.
 6. Traducir y reescribir el enunciado en español con LaTeX.
 7. Identificar el tema y las técnicas involucradas.
-8. Generar el nombre de archivo: `<fuente>-<etapa>-<año>-<número>.md`
-9. Crear el archivo en `problems/<periodo>/<experiencia>/<tema>/`.
-10. Notificar al agente `problem-generator` si se requiere generar una solución.
+8. Si el problema incluye una figura, seguir el proceso de la sección *Figuras*.
+9. Generar el nombre de archivo: `<fuente>-<etapa>-<año>-<número>.md`
+10. Crear el archivo en `problems/<periodo>/<experiencia>/<tema>/`.
+11. Notificar al agente `problem-generator` si se requiere generar una solución.
+
+## Figuras
+
+Cuando el problema original incluya un diagrama, gráfico o configuración geométrica:
+
+### Prioridad 1 — Recrear en TikZ (preferido)
+Siempre que sea posible, **reconstruir la figura en TikZ**. Ventajas: sin archivos binarios, compilable en LaTeX, editable.
+
+- Incluir el código TikZ como bloque de código ` ```latex ` en el archivo `.md`, inmediatamente después del enunciado.
+- El bloque debe ser autocontenido (usar `\begin{tikzpicture}...\end{tikzpicture}`).
+
+### Prioridad 2 — Guardar imagen extraída
+Si la figura no se puede recrear fielmente en TikZ (fotografías, gráficas complejas, diagramas muy detallados):
+
+1. Guardar la imagen en `problems/<periodo>/<experiencia>/<tema>/figures/<nombre-archivo>.png`.
+2. Referenciarla en el `.md` con: `![Descripción corta](figures/<nombre-archivo>.png)`.
+3. Usar el mismo nombre base que el archivo de problema (e.g., `original-2026-10.png`).
+
+### Regla general
+- Siempre incluir **ambos** cuando sea posible: referencia a imagen Y bloque TikZ (el TikZ sirve para compilación LaTeX; la imagen sirve para vista previa en Markdown).
+- Describir la figura en texto dentro del enunciado para que sea comprensible sin renderizado.
 
 ## Idioma
 - Todos los enunciados deben escribirse en **español**.
@@ -65,6 +88,15 @@ Cada nivel combina un **período de entrenamiento** con un **nivel de experienci
 ## Problema
 
 <Enunciado en español con toda la notación matemática en LaTeX>
+
+<!-- Si hay figura: incluir referencia a imagen Y bloque TikZ -->
+![<Descripción corta de la figura>](figures/<nombre-archivo>.png)
+
+```latex
+\begin{tikzpicture}[scale=1.2]
+  % Código TikZ de la figura
+\end{tikzpicture}
+```
 
 **Período:** <Período 1 (OMMEB+OMM) | Período 2 (ONMAPS+Femenil) | Internacional>  
 **Competencia:** <OMMEB | ONMAPS | OMM | OMM Femenil | IMO>  
