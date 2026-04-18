@@ -2,6 +2,8 @@
 
 El triángulo $\triangle ABC$ se ha dividido en cuatro regiones $S_1$, $S_2$, $S_3$, $S_4$ como se indica en la figura. ¿Cuándo es posible que $S_1 = S_2$?
 
+![Triángulo $ABC$ dividido en cuatro regiones $S_1$, $S_2$, $S_3$, $S_4$ con puntos $R$ y $S$ en la base](figures/areas_p1_i4.jpeg)
+
 **Período:** Período 1 (OMMEB+OMM)
 **Competencia:** OMMEB
 **Etapa:** Estatal
