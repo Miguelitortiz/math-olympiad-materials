@@ -1,0 +1,12 @@
+## Problema
+
+Encuentra el límite de las sucesiones $a_n = 1 + \frac{1}{2} + \frac{1}{4} + \cdots + \frac{1}{2^n}$ y $b_n = \frac{1}{2^n}$.
+
+**Período:** Período 1 (OMMEB+OMM)
+**Competencia:** Original
+**Etapa:** Nacional
+**Año:** 2016
+**Dificultad:** 4
+**Experiencia:** Competencia
+**Tema:** Álgebra
+**Técnicas:** Sucesiones, series, recursión
